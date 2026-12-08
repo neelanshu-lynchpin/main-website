@@ -241,7 +241,7 @@ const NAV = `<header class="top"><div class="wrap top-in">
 </div></header>`;
 
 function cta(heading = 'Tell us what needs fixing.') {
-  return `<section class="cta"><div class="wrap"><h2>${heading}</h2><p>We call back within two business hours and assess every piece before quoting.</p>
+  return `<section class="cta"><div class="wrap"><h2>${heading}</h2><p>We assess every piece and send you the fix for each before any work starts.</p>
 <div class="cta-b"><a class="btn" href="/#contact">Book an assessment</a><a class="btn ghost" href="tel:${TEL}">Call ${PHONE}</a><a class="btn ghost" href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`;
 }
 

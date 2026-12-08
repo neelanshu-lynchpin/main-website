@@ -13,12 +13,12 @@ const honeypot = '<input name="website" tabindex="-1" autocomplete="off" aria-hi
 export function bookPage() {
   return shell({
     title: 'Book an Office Furniture Repair | Lynchpin Service Booking',
-    description: 'Existing Lynchpin clients: book a repair for office chairs, sofas, workstations or pedestals. We call back within two business hours.',
+    description: 'Existing Lynchpin clients: book a repair for office chairs, sofas, workstations or pedestals. Our team calls back to fix a time.',
     path: '/book', schema: [crumbs([['Home', '/'], ['Book a repair', '/book']])], cta: false,
     body: `<section class="wrap form-page">
 <div class="form-intro"><p class="crumb"><a href="/">Home</a> / Book a repair</p>
 <h1>Book a repair.</h1>
-<p class="lede">Something at your office needs fixing? Tell us what and where. We call back within two business hours to fix a time.</p>
+<p class="lede">Something at your office needs fixing? Tell us what and where, and our team calls back to fix a time.</p>
 <ul class="mini-list"><li>Chairs, sofas, workstations and pedestals</li><li>Repaired at your office, with warranted spares</li><li>Prefer to talk? <a href="tel:+919036615441">+91 90366 15441</a></li></ul></div>
 <form class="form" id="book" novalidate>
 ${field('b-company', 'Company <span>*</span>', '<input id="b-company" name="company" autocomplete="organization" required>')}
@@ -35,7 +35,7 @@ ${honeypot}
 <button class="btn wide" type="submit">Book the repair</button>
 <p class="status" role="status"></p>
 </form>
-<div class="done" hidden><h2>Booked. We will call you shortly.</h2><p>Our team calls back within two business hours to confirm the visit. Need it sooner? Call <a href="tel:+919036615441">+91 90366 15441</a>.</p></div>
+<div class="done" hidden><h2>Booked. We will call you shortly.</h2><p>Our team will call you to confirm the visit. Need it sooner? Call <a href="tel:+919036615441">+91 90366 15441</a>.</p></div>
 </section>
 <script>
 (function(){
