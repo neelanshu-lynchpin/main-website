@@ -3,6 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { SITE, SERVICES, POSTS, businessSchema, servicePage, servicesIndex, postPage, blogIndex, sitemap, robots, llms } from './seo-pages.mjs';
 import { bookPage, auditPage, certificatePage, reviewPage } from './client-pages.mjs';
+import { cataloguePage } from './catalogue-page.mjs';
 
 const OUT = 'dist';
 // Search results show these two lines: lead with what people type ("office chair repair Bengaluru")
@@ -68,6 +69,7 @@ writeFileSync(`${OUT}/blog.html`, blogIndex());
 POSTS.forEach((p) => writeFileSync(`${OUT}/blog/${p.slug}.html`, postPage(p)));
 // Pages for clients: the QR sticker opens /book
 writeFileSync(`${OUT}/book.html`, bookPage());
+writeFileSync(`${OUT}/catalogue.html`, cataloguePage()); // the catalogue QR code opens this
 writeFileSync(`${OUT}/audit.html`, auditPage());
 writeFileSync(`${OUT}/certificate.html`, certificatePage());
 writeFileSync(`${OUT}/review.html`, reviewPage());
