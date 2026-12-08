@@ -58,7 +58,7 @@ export default async function handler(req, res) {
       .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5D6168">${k}</td><td style="padding:4px 0"><b>${esc(v).replace(/\n/g, '<br>')}</b></td></tr>`).join('');
     const tel = f.phone.replace(/[^\d+]/g, '');
     await sendMail(process.env.ALERT_TO, `New ${SOURCES[form].toLowerCase()}: ${f.company || f.name}`,
-      `<div style="font:15px Arial,sans-serif;color:#16181B"><h2 style="margin:0 0 8px">New ${esc(SOURCES[form].toLowerCase())}</h2><p style="margin:0 0 12px">Call within two hours, as the site promises.</p><table>${rows}</table>
+      `<div style="font:15px Arial,sans-serif;color:#16181B"><h2 style="margin:0 0 8px">New ${esc(SOURCES[form].toLowerCase())}</h2><p style="margin:0 0 12px">Call them back soon.</p><table>${rows}</table>
       <p style="margin-top:16px"><a href="tel:${esc(tel)}" style="background:#E3181F;color:#fff;padding:10px 16px;text-decoration:none;font-weight:bold">Call ${esc(f.name)}</a></p></div>`);
   } catch (e) {
     console.error('alert email failed:', e.message);

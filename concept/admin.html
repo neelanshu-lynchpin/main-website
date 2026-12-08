@@ -1244,7 +1244,7 @@ textarea{min-height:84px;resize:vertical}
     var askList = state.leads.filter(function(l){ return l.stage === 'won' && mine(l) && !l.reviewAskedAt && hoursSince(l.wonAt || l.updatedAt) < 24 * 60; }).slice(0, 8);
     var late = fresh.filter(function(l){ return hoursSince(l.createdAt || l.updatedAt) > 2; }).length;
     $('t-stats').innerHTML = [
-      [fresh.length, 'new enquiries to call' + (late ? ' (' + late + ' past 2 hours)' : '')],
+      [fresh.length, 'new enquiries to call' + (late ? ' (' + late + ' waiting 2 hours or more)' : '')],
       [follow.length, 'follow-ups due'],
       [waiting.length, 'quotes to chase'],
       [renew.length, 'contract visits or renewals soon']
@@ -1256,7 +1256,7 @@ textarea{min-height:84px;resize:vertical}
     }
     function panel(title, sub, rows, none){ return '<section class="panel"><div class="panel-h"><h2>' + title + '</h2><small>' + sub + '</small></div>' + (rows.length ? rows.join('') : '<p class="none">' + none + '</p>') + '</section>'; }
     $('t-grid').innerHTML =
-      panel('Call first: new enquiries', 'We promise a call within 2 hours', fresh.map(function(l){
+      panel('Call first: new enquiries', 'Oldest first; red after 2 hours', fresh.map(function(l){
         var h = hoursSince(l.createdAt || l.updatedAt);
         return leadRow(l, (l.source ? esc(l.source) + ' · ' : '') + '<span class="' + (h > 2 ? 'late' : 'fine') + '">came in ' + ago(l.createdAt || l.updatedAt) + '</span>');
       }), 'Nobody waiting. New website enquiries land here.') +

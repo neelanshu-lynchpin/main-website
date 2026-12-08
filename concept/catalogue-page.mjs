@@ -23,7 +23,7 @@ export function cataloguePage() {
   const description = 'See what Lynchpin repairs: office chairs, sofas, leather, workstations and pedestals, before and after. Leave your number for a free visit.';
   const fixSlides = FIX.map((f, i) => `
 <section class="slide fix" aria-label="${f.k}">
-  <div class="media ba" data-ba><img src="/assets/fix/${f.img}-before.webp" alt="${f.k} before repair" width="507" height="380"${i ? ' loading="lazy"' : ''}><img class="after" src="/assets/fix/${f.img}-after.webp" alt="${f.k} after repair by Lynchpin" width="507" height="380" loading="lazy"><span class="chip">Before · tap to see the repair</span></div>
+  <div class="media ba" data-ba><img src="/assets/fix/${f.img}-before.webp" alt="${f.k} before repair" width="507" height="380"${i ? '' : ''}><img class="after" src="/assets/fix/${f.img}-after.webp" alt="${f.k} after repair by Lynchpin" width="507" height="380"><span class="chip">Before · tap to see the repair</span></div>
   <div class="copy"><span class="k">What we fix · ${i + 1} of ${FIX.length}</span><h2>${f.k}<em>${f.h}</em></h2>
   <ul class="ticks">${f.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
 </section>`).join('');
@@ -90,13 +90,6 @@ p{margin:0 0 12px}
 .capy{position:absolute;right:10px;bottom:104px;width:clamp(96px,26vw,150px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 0 rgb(0 0 0 / .15))}
 .cover .capy{position:relative;right:auto;bottom:auto;align-self:flex-end;width:clamp(92px,24vw,140px);margin:0 4px -6px 0;order:-1}
 
-/* The saving */
-.save .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.save figure{margin:0;position:relative}
-.save figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
-.save figcaption{font-size:.8rem;color:var(--mute);margin-top:6px}
-.save figcaption b{display:block;font:800 clamp(1.3rem,5.5vw,2rem) Archivo,Arial;font-variation-settings:"wdth" 90;color:var(--ink)}
-.save figure + figure figcaption b{color:var(--green)}
 
 /* What we fix */
 .media{position:relative;border-radius:3px;overflow:hidden;background:#E9E3E1;aspect-ratio:4/3;max-height:42svh;width:100%;cursor:pointer}
@@ -116,13 +109,13 @@ p{margin:0 0 12px}
 .steps b{display:block}
 .steps span{color:var(--mute);font-size:.92rem}
 
-/* Contracts and carbon */
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3A3D42;margin-top:8px}
-.figs div{background:var(--ink);padding:14px 2px}
-.figs b{display:block;font:800 clamp(1.6rem,7vw,2.6rem) Archivo,Arial;font-variation-settings:"wdth" 90;color:#fff}
-.figs b.g{color:#7BD3A1}
-.figs span{color:#AEB2B8;font-size:.86rem}
-.note{font-size:.78rem;color:#8A8F98;margin-top:10px}
+/* Contracts */
+.incl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.incl li{border:1px solid #3A3D42;border-left:3px solid var(--red);padding:10px 14px;display:grid;gap:2px}
+.incl b{color:#fff}
+.incl span{color:#AEB2B8;font-size:.9rem}
+.ask-btn{all:unset;cursor:pointer;margin-top:4px;display:inline-block;border:2px solid #fff;color:#fff;font-weight:800;padding:10px 16px}
+.ask-btn:hover{background:#fff;color:var(--ink)}
 
 /* Clients */
 .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
@@ -157,7 +150,7 @@ p{margin:0 0 12px}
 @media (min-width:900px){
   .slide{padding:96px max(48px,calc((100vw - 1180px) / 2)) 120px;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr;align-items:center;gap:56px}
   .slide.cover,.slide.single{grid-template-columns:1fr}
-  .slide.fix .media,.slide.save .pair{grid-column:1;max-height:none}
+  .slide.fix .media{grid-column:1;max-height:none}
   .media{max-height:64svh}
   .cover .copy{max-width:720px}
   .logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -189,12 +182,12 @@ p{margin:0 0 12px}
   <img class="capy" src="/assets/capy/walk.webp" alt="" width="463" height="620">
 </section>
 
-<section class="slide save" aria-label="Repair or replace">
-  <div class="pair"><figure><img src="/assets/hero/before-sm.webp" alt="A worn office floor before repair" width="768" height="512"><figcaption>Buying new for 5 worn pieces<b>₹1,47,500</b></figcaption></figure>
-  <figure><img src="/assets/hero/after-sm.webp" alt="The same office after Lynchpin repaired it" width="768" height="512" loading="lazy"><figcaption>Lynchpin repaired all 5 for<b>₹25,300</b></figcaption></figure></div>
-  <div class="copy"><span class="k">Repair or replace?</span><h2>Keep the frame.<em>Replace what wore out.</em></h2>
-  <p class="lede">Most office furniture fails in one part: a gas lift, a seat, a lock. We replace that part and keep the rest, so you pay for the fix, not a new piece.</p></div>
+<section class="slide" aria-label="Who we work with">
+  <div class="copy"><span class="k">Who we work with</span><h2>${LOGOS.length} companies<em>already trust us.</em></h2>
+  <p class="lede">From IT campuses and coworking spaces to car makers and business schools, across 17 service locations in India.</p></div>
+  <div class="logos">${LOGOS.map((l) => `<div><img src="/assets/logos/${l}.webp" alt="${l.replace(/-/g, ' ')}"></div>`).join('')}</div>
 </section>
+
 ${fixSlides}
 <section class="slide" aria-label="How a repair visit works">
   <div class="copy"><span class="k">How it works</span><h2>Four steps,<em>one chair or a whole floor.</em></h2>
@@ -202,21 +195,21 @@ ${fixSlides}
   <ol class="steps"><li><div><b>Assess</b><span>We inspect every piece and send a report with the fix for each.</span></div></li><li><div><b>Repair</b><span>We fix it at your office, with warranted spares.</span></div></li><li><div><b>Test</b><span>Every piece is tested under load before we sign it off.</span></div></li><li><div><b>Return</b><span>Back at the desk, with a record of what we did.</span></div></li></ol>
 </section>
 
-<section class="slide dark" aria-label="Maintenance contracts and carbon">
-  <div class="copy"><span class="k">Also from Lynchpin</span><h2>Yearly contracts.<em>Less carbon.</em></h2>
-  <p class="lede">A maintenance contract keeps every chair and desk working: scheduled visits, a report after each one, one contact for your facilities team. Every job also comes with a carbon certificate for your sustainability report.</p></div>
-  <div><div class="figs"><div><b>94%</b><span>cheaper than a new chair, for a typical one-part fix</span></div><div><b class="g">87 kg</b><span>CO₂e avoided for every chair repaired instead of replaced</span></div></div>
-  <p class="note">Guide figures: a ₹850 repair against a ₹14,000 chair; 87 kg is the lowest of three published chair declarations.</p></div>
-</section>
-
-<section class="slide" aria-label="Who we work with">
-  <div class="copy"><span class="k">Who we work with</span><h2>${LOGOS.length} companies<em>already trust us.</em></h2>
-  <p class="lede">From IT campuses and coworking spaces to car makers and business schools, across 17 service locations in India.</p></div>
-  <div class="logos">${LOGOS.map((l) => `<div><img src="/assets/logos/${l}.webp" alt="${l.replace(/-/g, ' ')}" loading="lazy"></div>`).join('')}</div>
+<section class="slide dark contract" aria-label="Maintenance contracts">
+  <div class="copy"><span class="k">Annual maintenance contracts</span><h2>Furniture that never<em>needs chasing.</em></h2>
+  <p class="lede">One contract for every chair, sofa and desk in your office, or across all your sites. We come on a schedule and fix wear before your team notices it.</p>
+  <button class="ask-btn" type="button" data-go="ask">Ask about a contract</button></div>
+  <ul class="incl">
+    <li><b>Visits on a schedule</b><span>Monthly or every quarter, as you choose.</span></li>
+    <li><b>A report after every visit</b><span>What we checked, what we fixed, what to watch.</span></li>
+    <li><b>Repairs with warranted spares</b><span>Gas lifts, castors, foam, fabric, locks and more.</span></li>
+    <li><b>One contact for all your sites</b><span>Your facilities team calls one number.</span></li>
+    <li><b>A carbon certificate</b><span>For your sustainability report, after every job.</span></li>
+  </ul>
 </section>
 
 <section class="slide ask" id="ask" aria-label="Get a free visit">
-  <div class="copy"><span class="k">Free visit</span><h2>Leave your number.<em>We call within two hours.</em></h2>
+  <div class="copy"><span class="k">Free visit</span><h2>Leave your number.<em>We will call you.</em></h2>
   <p class="lede">We call during business hours to understand what needs fixing, then send a team to assess it. No cost, no obligation.</p></div>
   <div>
   <form class="form" id="cat" novalidate>
@@ -228,7 +221,7 @@ ${fixSlides}
     <button class="send" type="submit">Get a free visit</button>
     <p class="status" role="status"></p>
   </form>
-  <div class="done" hidden><h2>Thank you.</h2><p>Our team calls you within two business hours. Want to talk now?</p>
+  <div class="done" hidden><h2>Thank you.</h2><p>Our team will call you to fix a time for the visit. Want to talk now?</p>
   <div class="alt"><a href="tel:${TEL}">Call ${PHONE}</a><a class="wa" href="https://wa.me/919036615441?text=${encodeURIComponent('Hello Lynchpin, I saw your catalogue and need furniture repaired.')}" target="_blank" rel="noopener">WhatsApp us</a><a href="/">See the website</a></div></div>
   </div>
 </section>
@@ -260,6 +253,7 @@ ${fixSlides}
   addEventListener('resize', function(){ go(at); });
   prev.onclick = function(){ go(at - 1); }; next.onclick = function(){ go(at + 1); }; jump.onclick = function(){ go(slides.length - 1); };
   deck.addEventListener('keydown', function(e){ if (e.target.closest('form')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+  [].forEach.call(document.querySelectorAll('[data-go=ask]'), function(b){ b.onclick = function(){ go(slides.length - 1); }; });
   if (location.hash === '#ask') setTimeout(function(){ go(slides.length - 1); }, 50);
   mark(); deck.focus({preventScroll:true});
 
