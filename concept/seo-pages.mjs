@@ -4,6 +4,7 @@
 
 export const SITE = 'https://main-website-concept.vercel.app';
 export const LINKEDIN = 'https://www.linkedin.com/company/lynchpinassociates-bangalore/';
+export const INSTAGRAM = ''; // the full address, e.g. https://www.instagram.com/<handle>/; its buttons stay hidden while this is empty
 const PHONE = '+91 90366 15441', TEL = '+919036615441', EMAIL = 'marketing@lynchpin.co.in';
 const WHATSAPP = 'https://wa.me/919036615441?text=' + encodeURIComponent('Hello Lynchpin, I need office furniture repaired.');
 const ADDRESS = { street: '22, 3rd floor, 6th cross, Sampige Road, Malleshwaram', city: 'Bengaluru', region: 'Karnataka', zip: '560003' };
@@ -205,7 +206,7 @@ export function businessSchema() {
     email: EMAIL,
     address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.city, addressRegion: ADDRESS.region, postalCode: ADDRESS.zip, addressCountry: 'IN' },
     areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'Country', name: 'India' }],
-    sameAs: [LINKEDIN],
+    sameAs: [LINKEDIN, INSTAGRAM].filter(Boolean),
     knowsAbout: ['Office chair repair', 'Gas lift replacement', 'Sofa reupholstery', 'Leather furniture repair', 'Workstation repair', 'Pedestal lock repair', 'Office furniture maintenance contracts'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Office furniture repair services',

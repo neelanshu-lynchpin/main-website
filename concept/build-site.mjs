@@ -1,9 +1,11 @@
 // Builds the public site into dist/ for Vercel: wraps index.html in a full document and copies
 // the images it uses, the service pages and blog, the crawler files, and the team admin at /admin.
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { SITE, SERVICES, POSTS, businessSchema, servicePage, servicesIndex, postPage, blogIndex, sitemap, robots, llms } from './seo-pages.mjs';
 import { bookPage, auditPage, certificatePage, reviewPage } from './client-pages.mjs';
 import { cataloguePage } from './catalogue-page.mjs';
+import { restyle, restyleCatalogue, instagram } from './new-look.mjs';
 
 const OUT = 'dist';
 // Search results show these two lines: lead with what people type ("office chair repair Bengaluru")
@@ -73,12 +75,20 @@ writeFileSync(`${OUT}/catalogue.html`, cataloguePage()); // the catalogue QR cod
 writeFileSync(`${OUT}/audit.html`, auditPage());
 writeFileSync(`${OUT}/certificate.html`, certificatePage());
 writeFileSync(`${OUT}/review.html`, reviewPage());
+// Styles and scripts carry a fingerprint of their contents, so browsers can keep them for good and still get every change
+const stamp = (f) => `${f}?v=${createHash('sha1').update(readFileSync(`${OUT}/${f}`)).digest('hex').slice(0, 8)}`;
+const versioned = (html) => html.replace(/(["'])(\/?)(assets\/(?:minimal\/)?(?:pages\.css|site\.css|catalogue\.css|site\.js|scene\.js))\1/g, (all, q, slash, f) => q + slash + stamp(f) + q);
+{ const f = `${OUT}/assets/minimal/site.js`; writeFileSync(f, readFileSync(f, 'utf8').replace("'./scene.js'", `'./${stamp('assets/minimal/scene.js').split('/').pop()}'`)); }
 // The minimal home page, for the founder to review. Unlisted: no links, not in the sitemap, not indexed.
 // Its form stays in preview mode (LYNCHPIN_LIVE is not set), so it sends nothing
-writeFileSync(`${OUT}/founder-preview.html`, [
+writeFileSync(`${OUT}/founder-preview.html`, versioned([
   '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
   '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.ico" sizes="any">',
-].join('') + readFileSync('index-minimal.html', 'utf8').replace('\n\n<div class="bar">', '</head><body>\n<div class="bar">') + '</body></html>');
+].join('') + readFileSync('index-minimal.html', 'utf8').replace('\n\n<div class="bar">', '</head><body>\n<div class="bar">').replaceAll('<!-- INSTAGRAM -->', instagram()) + '</body></html>'));
+// The pages it links to, in the same look, beside it
+const P = `${OUT}/founder-preview`; mkdirSync(`${P}/services`, { recursive: true }); mkdirSync(`${P}/blog`);
+for (const [name, html] of [['services', servicesIndex()], ['blog', blogIndex()], ['book', bookPage()], ['audit', auditPage()], ['review', reviewPage()], ...SERVICES.map((s) => [`services/${s.slug}`, servicePage(s)]), ...POSTS.map((p) => [`blog/${p.slug}`, postPage(p)])]) writeFileSync(`${P}/${name}.html`, versioned(restyle(html)));
+writeFileSync(`${P}/catalogue.html`, versioned(restyleCatalogue(cataloguePage())));
 
 // What search engines and AI assistants read first
 writeFileSync(`${OUT}/sitemap.xml`, sitemap());

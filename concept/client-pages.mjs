@@ -196,7 +196,7 @@ ${honeypot}
   var f = document.getElementById('rev'), q = new URLSearchParams(location.search);
   if (q.get('c')) f.company.value = q.get('c');
   // Only a Google review link, so the page cannot be made to point anywhere else
-  if (/^https:\/\/(g\.page|maps\.app\.goo\.gl|search\.google\.com|(www\.)?google\.[a-z.]+)\//.test(q.get('g') || '')) { document.getElementById('g-link').href = q.get('g'); document.getElementById('g-ask').hidden = false; }
+  if (/^https:\\/\\/(g\\.page|maps\\.app\\.goo\\.gl|search\\.google\\.com|(www\\.)?google\\.[a-z.]+)\\//.test(q.get('g') || '')) { document.getElementById('g-link').href = q.get('g'); document.getElementById('g-ask').hidden = false; }
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var s = f.querySelector('.status'), b = f.querySelector('button[type=submit]'), d = {type:'review', permission:f.permission.checked};
