@@ -166,12 +166,16 @@ const ball = (r) => new THREE.SphereGeometry(r, 24, 16);
 const limb = (pts, r, m) => { const g = group(mesh(tube(pts, r, false, 40), m)); for (const q of [pts[0], pts.at(-1)]) g.add(mesh(ball(r), m, q.x, q.y, q.z)); return g; };
 // Origin: the seat when he sits, the floor when he stands. He faces +z
 export function capybara(sit = true) {
-  const root = new THREE.Group(), body = new THREE.Group(), head = new THREE.Group(), h = sit ? 0 : .2;
+  const root = new THREE.Group(), body = new THREE.Group(), head = new THREE.Group();
   body.add(mesh(pad(.35, .4, .3, .74, .8), POLO, 0, .2, 0), mesh(pad(.345, .17, .3, .8, .85), FUR, 0, .065, 0), mesh(pad(.362, .036, .315, .5, .85), BELT, 0, .088, 0), mesh(box(.05, .04, .012, .006), M.chrome, 0, .088, .158));
   for (const s of [-1, 1]) body.add(mesh(pad(.07, .085, .045, .4, .5), BELT, s * .155, .062, .085));
   const tool = mesh(cyl(.007, .007, .07), M.chrome, .155, .12, .085), grip = mesh(pad(.024, .06, .024, .6, .7), POLO, .155, .165, .085); body.add(tool, grip);
-  if (sit) for (const s of [-1, 1]) body.add(limb([V(s * .085, .05, .06), V(s * .1, .06, .2), V(s * .1, .02, .27), V(s * .1, -.09, .285)], .056, FUR), mesh(pad(.1, .055, .15, .6, .7), SNOUT, s * .1, -.15, .315));
-  else for (const s of [-1, 1]) body.add(limb([V(s * .085, .05, 0), V(s * .09, -.13, 0)], .06, FUR), mesh(pad(.105, .055, .16, .6, .7), SNOUT, s * .092, -.172, .03));
+  // Legs bend at the hip and the knee, so sitting down and standing up are one movement
+  const legs = [-1, 1].map((s) => {
+    const hip = new THREE.Group(), knee = new THREE.Group(), foot = mesh(pad(.1, .055, .15, .6, .7), SNOUT, 0, -.135, .03);
+    knee.position.y = -.165; knee.add(limb([V(0, 0, 0), V(0, -.06, 0), V(0, -.12, 0)], .054, FUR), foot);
+    hip.position.set(s * .09, .062, .05); hip.add(limb([V(0, 0, 0), V(0, -.08, 0), V(0, -.165, 0)], .058, FUR), knee); body.add(hip); return { hip, knee };
+  });
   const arms = [-1, 1].map((s) => { const a = group(limb([V(0, 0, 0), V(s * .045, -.06, .01)], .056, POLO), limb([V(s * .045, -.06, .01), V(s * .072, -.13, .05), V(s * .06, -.165, .12)], .043, FUR), mesh(pad(.085, .075, .085, .8, .8), SNOUT, s * .058, -.168, .135)); a.position.set(s * .15, .31, .02); return a; });
   // Head: a long, blocky muzzle is what makes a capybara a capybara
   head.add(mesh(pad(.262, .25, .29, .78, .7), FUR, 0, .1, -.005), mesh(pad(.222, .195, .23, .74, .72), FUR, 0, .072, .125), mesh(pad(.15, .15, .075, .8, .8), SNOUT, 0, .078, .212));
@@ -186,6 +190,8 @@ export function capybara(sit = true) {
   const brim = mesh(pad(.2, .016, .15, .6, .8, (x, y, z) => [x, y - x * x * 1.3, z]), POLO, 0, .19, .125); brim.rotation.x = .1;
   const badge = mesh(cyl(.024, .024, .006), GLINT, 0, .232, .108); badge.rotation.x = 1.12;
   head.add(dome, brim, badge, mesh(ball(.012), POLO, 0, .283, -.02)); head.position.set(0, .375, .035);
-  body.add(head, ...arms); body.position.y = h; root.add(body);
-  return { root, body, head, arms };
+  body.add(head, ...arms); root.add(body);
+  const pose = (k) => { legs.forEach(({ hip, knee }) => { hip.rotation.x = -1.5 * (1 - k); knee.rotation.x = 1.5 * (1 - k); }); body.position.y = .266 * k; }; // 0 sitting, 1 standing
+  pose(sit ? 0 : 1);
+  return { root, body, head, arms, pose };
 }
