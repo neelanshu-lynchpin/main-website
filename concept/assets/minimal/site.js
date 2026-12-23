@@ -37,22 +37,29 @@ const plan = (b) => { every = +b.dataset.n; press(seg, b); year.setAttribute('ar
 seg.forEach((b) => { b.onclick = () => plan(b); });
 
 /* ---------- things tied to scrolling ---------- */
-const bar = $('.bar'), how = $('.how'), track = $('.track'), walker = $('.road img'), strip = $('.strip'), crate = $('.crate'), promise = $('.promise'), trees = $$('.promise path');
+const bar = $('.bar'), how = $('.how'), track = $('.track'), walker = $('.road img'), strip = $('.strip'), crate = $('.crate'), promise = $('.promise'), trees = $$('.promise path'), quote = $('.promise blockquote'), guard = $('.promise .pin > img'), map = $('#map');
+quote.innerHTML = quote.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' '); const said = $$('span', quote);
+// How far through a held section the page has scrolled, 0 to 1
+const held = (el) => { const r = el.getBoundingClientRect(); return clip(-r.top / (r.height - innerHeight)); };
 const pass = (el) => { const r = el.getBoundingClientRect(); return clip((innerHeight - r.top) / (innerHeight + r.height)); };
 function move() {
   bar.classList.toggle('solid', scrollY > stage.offsetHeight - 90);
   if (calm) return;
-  const h = how.getBoundingClientRect(), t = clip(-h.top / (h.height - innerHeight));
+  const t = held(how);
   track.style.transform = `translateX(${-t * (track.scrollWidth - innerWidth)}px)`;
   walker.style.transform = `translateX(${t * (innerWidth - walker.offsetWidth - 40) + 20}px) translateY(${-Math.abs(Math.sin(t * 46)) * 9}px) rotate(${Math.sin(t * 46) * 2.5}deg)`;
   strip.style.transform = `translateX(${-pass(strip) * Math.max(0, strip.scrollWidth - innerWidth + 40)}px)`;
-  const c = clip((innerHeight * 1.05 - crate.parentNode.getBoundingClientRect().top) / (innerHeight * .8)), e = 1 - Math.pow(1 - c, 3);
-  crate.style.transform = `translateY(${(e - 1) * 760}px) rotate(${Math.sin(c * 9) * (1 - c) * 6}deg)`;
-  const p = clip((pass(promise) - .16) / .42); trees.forEach((x, i) => x.style.setProperty('--p', clip(p * 1.7 - (i * 37 % 100) / 142)));
+  // The container comes down, sways, and settles; then the map lights up and the page moves on
+  const c = clip(held($('#where')) / .78), e = 1 - Math.pow(1 - c, 2.2);
+  crate.style.transform = `translateY(${(e - 1) * (innerHeight * .75 + 60)}px) rotate(${Math.sin(c * 11) * (1 - c) * 7}deg)`; map.classList.toggle('in', c > .97);
+  // The forest draws itself, the promise fills in, and he takes his place; all done before the page moves on
+  const p = held(promise); trees.forEach((x, i) => x.style.setProperty('--p', clip((p - (i * 37 % 100) / 100 * .34) / .42)));
+  said.forEach((x, i) => x.style.setProperty('--w', clip((p - .06 - i / said.length * .5) / .08)));
+  const g = clip((p - .62) / .16), pop = g < 1 ? 1 - Math.pow(1 - g, 3) * Math.cos(g * 7) : 1; guard.style.transform = `translate(-50%, ${(1 - pop) * 130}%)`;
 }
 addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); addEventListener('load', move); move();
-const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; seen.unobserve(e.target); if (e.target === year) plan(seg[1]); else e.target.classList.add('in'); }), { threshold: .3 });
-seen.observe(year); seen.observe($('#map'));
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; seen.unobserve(e.target); if (e.target === year) plan(seg[1]); }), { threshold: .3 });
+seen.observe(year); if (calm) map.classList.add('in');
 
 /* ---------- the form and its ticket ---------- */
 const form = $('#enquiry'), steps = $$('fieldset', form), ticket = $('#ticket'), next = $('#next'), back = $('#back'), status = $('#status'), F = form.elements, range = $('#f-range'); let at = 0;
@@ -60,9 +67,10 @@ const picked = (n) => $$(`[name=${n}]:checked`, form).map((i) => i.value);
 const line = (k, v) => { const d = $(`[data-t=${k}]`, ticket); if (d.textContent === v) return; d.textContent = v; ticket.classList.add('bump'); setTimeout(() => ticket.classList.remove('bump'), 260); };
 function fill() { line('what', picked('what').join(', ') || 'Nothing yet'); line('issue', picked('issue').join(', ') || 'Not told yet'); line('pieces', F.pieces.value || '1'); line('who', [F.name.value.trim(), F.company.value.trim()].filter(Boolean).join(', ') || 'You'); }
 function go(i, focus = true) { at = i; steps.forEach((s, k) => { s.hidden = k !== i; }); back.hidden = !i; next.textContent = i === 2 ? 'Send request' : 'Next'; $('#count').textContent = `Step ${i + 1} of 3`; $('.prog i').style.transform = `translateX(${(i + 1) / 3 * 100 - 100}%)`; status.textContent = ''; if (focus) $('input', steps[i]).focus({ preventScroll: true }); }
-const pieces = (n) => { n = Math.min(9999, Math.max(1, Math.round(n) || 1)); F.pieces.value = n; range.value = n; fill(); };
-$$('.stepper button').forEach((b) => { b.onclick = () => pieces(+F.pieces.value + +b.dataset.d); });
-range.oninput = () => pieces(+range.value); F.pieces.onchange = () => pieces(+F.pieces.value);
+// From 10 up to 1,000; past that it reads 1,000+
+const pieces = (n) => { n = Math.max(10, Math.round(n) || 10); range.value = Math.min(n, 1010); F.pieces.value = n > 1000 ? '1,000+' : n; range.setAttribute('aria-valuetext', F.pieces.value + ' pieces'); fill(); };
+$$('.stepper button').forEach((b) => { b.onclick = () => pieces(+range.value + +b.dataset.d); });
+range.oninput = () => pieces(+range.value); F.pieces.onchange = () => pieces(+F.pieces.value.replace(/\D/g, '') + (/\+/.test(F.pieces.value) ? 10 : 0));
 form.addEventListener('input', (e) => { fill(); if (e.target.getAttribute('aria-invalid') === 'true') check(e.target.name); }); back.onclick = () => go(at - 1);
 const ASK = { name: 'Please add your name.', phone: 'Please add a phone number with at least 10 digits.', company: 'Please add your company.', city: 'Please add your city.' };
 function check(n) { const v = F[n].value.trim(), bad = n === 'phone' ? v.replace(/\D/g, '').length < 10 : !v; F[n].setAttribute('aria-invalid', bad); $('#e-' + n).textContent = bad ? ASK[n] : ''; return !bad; }
