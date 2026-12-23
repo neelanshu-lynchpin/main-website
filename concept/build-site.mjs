@@ -78,7 +78,7 @@ writeFileSync(`${OUT}/review.html`, reviewPage());
 writeFileSync(`${OUT}/founder-preview.html`, [
   '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
   '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.ico" sizes="any">',
-].join('') + readFileSync('index-minimal.html', 'utf8').replace('</style>\n', '</style></head><body>\n') + '</body></html>');
+].join('') + readFileSync('index-minimal.html', 'utf8').replace('\n\n<div class="bar">', '</head><body>\n<div class="bar">') + '</body></html>');
 
 // What search engines and AI assistants read first
 writeFileSync(`${OUT}/sitemap.xml`, sitemap());
