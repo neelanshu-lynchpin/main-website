@@ -73,6 +73,13 @@ writeFileSync(`${OUT}/catalogue.html`, cataloguePage()); // the catalogue QR cod
 writeFileSync(`${OUT}/audit.html`, auditPage());
 writeFileSync(`${OUT}/certificate.html`, certificatePage());
 writeFileSync(`${OUT}/review.html`, reviewPage());
+// The minimal home page, for the founder to review. Unlisted: no links, not in the sitemap, not indexed.
+// Its form stays in preview mode (LYNCHPIN_LIVE is not set), so it sends nothing
+writeFileSync(`${OUT}/founder-preview.html`, [
+  '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+  '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.ico" sizes="any">',
+].join('') + readFileSync('index-minimal.html', 'utf8').replace('</style>\n', '</style></head><body>\n') + '</body></html>');
+
 // What search engines and AI assistants read first
 writeFileSync(`${OUT}/sitemap.xml`, sitemap());
 writeFileSync(`${OUT}/robots.txt`, robots());

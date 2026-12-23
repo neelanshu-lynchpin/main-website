@@ -15,6 +15,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/founder-preview",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
